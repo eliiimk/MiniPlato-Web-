@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MiniPlato — Lobby</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" defer></script>
+  <script defer src="client.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="top card">
+      <div class="brand">
+        <img src="assets/logo.svg" class="logo" alt="MiniPlato logo" />
+        <div>
+          <h1>MiniPlato</h1>
+          <div class="muted">Mini-jeux multijoueurs — X/O • Puissance 4 • Papier-Feuille-Ciseaux</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button id="btnLobby" class="small">Lobby</button>
+        <button id="btnProfile" class="small">Profil</button>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- LOGIN -->
+      <section id="login" class="card center">
+        <h2>Bienvenue — choisis un pseudo</h2>
+        <input id="username" placeholder="Ton pseudo (ex : Eli)" />
+        <div style="display:flex;gap:8px">
+          <button id="joinBtn">Rejoindre</button>
+          <button id="guestBtn" class="muted">Joindre en invité</button>
+        </div>
+      </section>
+
+      <!-- LOBBY -->
+      <section id="lobby" class="card" style="display:none">
+        <div class="lobby-top">
+          <div style="display:flex;align-items:center;gap:12px">
+            <h2>Lobby</h2>
+            <div class="muted">Sélectionne un mini-jeu ou rejoins un salon</div>
+          </div>
+
+          <!-- Plato visual (cartes graphiques) -->
+          <div id="plato-visual" class="plato">
+            <div class="plato-card" data-game="tictactoe" title="Tic-Tac-Toe (X / O)">
+              <svg viewBox="0 0 100 100" width="72" height="72">
+                <rect x="8" y="8" width="84" height="84" rx="10" fill="none" stroke="rgba(255,255,255,0.06)" />
+                <text x="50" y="57" text-anchor="middle" font-size="28" fill="white" font-weight="700">X / O</text>
+              </svg>
+              <div class="label">X / O</div>
+            </div>
+
+            <div class="plato-card" data-game="puissance4" title="Puissance 4">
+              <svg viewBox="0 0 100 100" width="72" height="72">
+                <rect x="8" y="8" width="84" height="84" rx="10" fill="none" stroke="rgba(255,255,255,0.06)"/>
+                <!-- simple tokens -->
+                <g transform="translate(12,28)">
+                  <circle cx="10" cy="10" r="8" />
+                  <circle cx="30" cy="10" r="8" />
+                  <circle cx="50" cy="10" r="8" />
+                </g>
+              </svg>
+              <div class="label">Puissance 4</div>
+            </div>
+
+            <div class="plato-card" data-game="rps" title="Papier-Feuille-Ciseaux">
+              <svg viewBox="0 0 100 100" width="72" height="72">
+                <rect x="8" y="8" width="84" height="84" rx="10" fill="none" stroke="rgba(255,255,255,0.06)"/>
+                <text x="50" y="57" text-anchor="middle" font-size="20" fill="white">P • F • C</text>
+              </svg>
+              <div class="label">P-F-C</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rooms list -->
+        <div class="rooms" id="rooms"></div>
+
+        <!-- Create room -->
+        <div class="create">
+          <input id="rname" placeholder="Nom du salon (ex : Salon Chill)" />
+          <select id="gtype">
+            <option value="tictactoe">X / O</option>
+            <option value="puissance4">Puissance 4</option>
+            <option value="rps">Papier-Feuille-Ciseaux</option>
+          </select>
+          <input id="maxp" type="number" min="2" max="8" value="2" />
+          <button id="createRoom">Créer salon</button>
+        </div>
+      </section>
+
+      <!-- ROOM / GAME VIEW -->
+      <section id="roomView" class="card" style="display:none">
+        <div class="room-header">
+          <div>
+            <h3 id="roomName">Salon</h3>
+            <div class="muted" id="roomMeta">—</div>
+          </div>
+
+          <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+            <div id="playersList" class="muted">Joueurs: —</div>
+            <button id="leaveRoom" class="small">Quitter</button>
+            <button id="startGame" class="small accent">Démarrer</button>
+          </div>
+        </div>
+
+        <div id="gameArea"></div>
+      </section>
+    </main>
+
+    <footer class="foot card">
+      <div>MiniPlato — Prototype • Fait pour apprendre</div>
+      <div class="muted">Utilise deux onglets pour tester multijoueur localement</div>
+    </footer>
+  </div>
+</body>
+</html>

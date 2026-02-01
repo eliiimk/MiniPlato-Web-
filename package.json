@@ -1,0 +1,21 @@
+{
+  "name": "miniplato",
+  "version": "1.0.0",
+  "description": "MiniPlato Web — prototype multijoueur (TicTacToe, Puissance4, RPS) avec Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "author": "Eli Moktar",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  }
+}
+
