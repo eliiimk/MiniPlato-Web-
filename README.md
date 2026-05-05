@@ -51,6 +51,3 @@ Une plateforme de mini-jeux multijoueurs en temps réel, conçue pour être flui
 - `public/` : Contient les fichiers frontend (HTML/CSS/JS).
 - `public/client.js` : Gestion de l'interface réactive et de la communication Socket.IO côté client.
 - `package.json` : Dépendances et scripts du projet.
-
-## Auteur
-- **Eli Moktar** - *Développement & Design*
