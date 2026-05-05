@@ -9,3 +9,12 @@
 }
 
 /* On peut supprimer tout le reste car Tailwind s'en occupe via les classes dans le HTML */
+
+/* Animations pour les Notifications (Toast) */
+.toast-enter-active, .toast-leave-active {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.toast-enter-from, .toast-leave-to {
+  opacity: 0;
+  transform: translateX(100%);
+}
